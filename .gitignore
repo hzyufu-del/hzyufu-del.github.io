@@ -1,0 +1,15 @@
+node_modules/
+.next/
+.vinext/
+.playwright-cli/
+.worktrees/
+out/
+dist/
+coverage/
+*.log
+*.tsbuildinfo
+.superpowers/
+work/
+outputs/
+.env*
+!.env.example
