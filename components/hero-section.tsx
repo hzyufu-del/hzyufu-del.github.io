@@ -6,7 +6,19 @@ export function HeroSection() {
       <div className="hero-inner">
         <div>
           <p className="eyebrow">{portfolio.hero.eyebrow}</p>
-          <h1 id="hero-title">{portfolio.person.name}</h1>
+          <div className="hero-heading-row">
+            <h1 id="hero-title">{portfolio.person.name}</h1>
+            <figure className="hero-portrait">
+              <img
+                src="/images/guo-fengsheng-portrait.webp"
+                alt="郭逢盛求职头像"
+                width={480}
+                height={672}
+                loading="eager"
+                decoding="async"
+              />
+            </figure>
+          </div>
           <p className="hero-position">
             {portfolio.person.graduation.replace("本科生", "")}{portfolio.person.major}本科生
           </p>

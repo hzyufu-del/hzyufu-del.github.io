@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import Page from "@/app/page";
@@ -88,6 +88,22 @@ describe("portfolio page", () => {
     expect(screen.getByRole("img", { name: /sample JUnit XML/ })).toBeInTheDocument();
   });
 
+  it("renders an optimized public portrait beside the hero name", () => {
+    const { container } = render(<Page />);
+    const portrait = screen.getByRole("img", { name: "郭逢盛求职头像" });
+    const portraitPath = "public/images/guo-fengsheng-portrait.webp";
+
+    expect(container.querySelector(".hero-heading-row")).toContainElement(portrait);
+    expect(portrait).toHaveAttribute("src", "/images/guo-fengsheng-portrait.webp");
+    expect(portrait).toHaveAttribute("width", "480");
+    expect(portrait).toHaveAttribute("height", "672");
+    expect(portrait).toHaveAttribute("loading", "eager");
+    expect(existsSync(portraitPath)).toBe(true);
+    if (existsSync(portraitPath)) {
+      expect(statSync(portraitPath).size).toBeLessThan(100_000);
+    }
+  });
+
   it("provides a keyboard-operable mobile navigation disclosure", () => {
     const { container } = render(<Page />);
     expect(container.querySelector("details.mobile-menu summary")).toHaveTextContent("菜单");
@@ -140,6 +156,10 @@ describe("portfolio page", () => {
     expect(css).toContain("scroll-margin-top");
     expect(css).toContain(".case-result");
     expect(css).toContain(".about-groups");
+    expect(css).toContain(".hero-heading-row");
+    expect(css).toContain(".hero-portrait");
+    expect(css).toContain("object-fit: cover");
+    expect(mobileCss).toContain(".hero-portrait");
     expect(css).toContain(".project-actions .button");
     expect(css).toContain(".supporting-projects .project-card");
   });
