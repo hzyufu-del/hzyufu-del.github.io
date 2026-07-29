@@ -5,7 +5,7 @@ import { portfolio } from "@/content/portfolio";
 
 const links = [
   { href: "#experience", label: "实习" },
-  { href: "#cases", label: "判断案例" },
+  { href: "#cases", label: "问题定位" },
   { href: "#projects", label: "项目" },
   { href: "#skills", label: "能力" },
   { href: "#roadmap", label: "路线" },

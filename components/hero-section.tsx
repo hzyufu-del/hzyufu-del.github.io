@@ -5,7 +5,7 @@ export function HeroSection() {
     <section id="hero" className="hero" aria-labelledby="hero-title">
       <div className="hero-inner">
         <div>
-          <p className="eyebrow">软件测试实习生 · {portfolio.hero.eyebrow}</p>
+          <p className="eyebrow">{portfolio.hero.eyebrow}</p>
           <h1 id="hero-title">{portfolio.person.name}</h1>
           <p className="hero-position">
             {portfolio.person.graduation.replace("本科生", "")}{portfolio.person.major}本科生

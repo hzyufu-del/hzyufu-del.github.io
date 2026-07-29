@@ -8,13 +8,20 @@ describe("portfolio page", () => {
   it("renders the approved information hierarchy", () => {
     const { container } = render(<Page />);
     expect(screen.getByRole("heading", { level: 1, name: "郭逢盛" })).toBeInTheDocument();
-    expect(screen.getAllByText(/软件测试实习生/).length).toBeGreaterThan(0);
+    expect(screen.getByText(
+      "安克创新软件测试实习生 · 2027 届 · 计算机科学与技术 · 可接受异地",
+    )).toBeInTheDocument();
     expect(screen.getByText(/2027 届计算机科学与技术本科生/)).toBeInTheDocument();
     expect(screen.getByText("接口测试 / 初级测试开发 / 智能硬件测试")).toBeInTheDocument();
-    expect(screen.getByText(/正在向接口自动化与测试开发方向发展/)).toBeInTheDocument();
+    expect(screen.getByText(/正在向接口自动化与初级测试开发方向发展/)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "安克创新｜软件测试实习生" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "我如何判断测试问题" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "能力分层" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "学习路线" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "已用于实习" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "已用于个人项目" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "正在提升" })).toBeInTheDocument();
+    expect(screen.getAllByText("处理结果：")).toHaveLength(3);
 
     const sectionOrder = Array.from(
       container.querySelectorAll("main > section"),
@@ -39,7 +46,7 @@ describe("portfolio page", () => {
     ).toEqual([
       "01 / 关于我",
       "02 / 真实测试经历",
-      "03 / 脱敏问题分析",
+      "03 / 问题定位",
       "04 / 旗舰项目",
       "05 / 辅助实践",
       "06 / 能力分层",
@@ -60,6 +67,19 @@ describe("portfolio page", () => {
     );
     expect(screen.queryByRole("link", { name: /Live Demo/i })).not.toBeInTheDocument();
     expect(container.textContent).not.toMatch(/\b1[3-9]\d{9}\b/);
+
+    const ids = new Set(Array.from(container.querySelectorAll("[id]"), (element) => element.id));
+    const internalLinks = Array.from(
+      container.querySelectorAll<HTMLAnchorElement>('a[href^="#"]'),
+    );
+    for (const link of internalLinks) {
+      expect(ids.has(link.hash.slice(1)), `${link.textContent} -> ${link.hash}`).toBe(true);
+    }
+
+    for (const link of container.querySelectorAll<HTMLAnchorElement>('a[href^="http"]')) {
+      expect(link).toHaveAttribute("target", "_blank");
+      expect(link).toHaveAttribute("rel", expect.stringContaining("noopener"));
+    }
   });
 
   it("renders a descriptive project image", () => {
@@ -115,6 +135,11 @@ describe("portfolio page", () => {
       expect(mobileCss).toContain(selector);
     }
     expect(css).toContain("overflow-wrap: anywhere");
+    expect(css).toContain("overflow-x: clip");
+    expect(css).toContain("word-break: break-word");
+    expect(css).toContain("scroll-margin-top");
+    expect(css).toContain(".case-result");
+    expect(css).toContain(".about-groups");
     expect(css).toContain(".project-actions .button");
     expect(css).toContain(".supporting-projects .project-card");
   });

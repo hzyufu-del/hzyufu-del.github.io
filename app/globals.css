@@ -17,6 +17,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -110,6 +111,7 @@ a {
 }
 
 .desktop-nav a {
+  padding-block: 0.65rem;
   text-decoration: none;
 }
 
@@ -138,6 +140,7 @@ a {
   font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: 0.1em;
+  overflow-wrap: anywhere;
   text-transform: uppercase;
 }
 
@@ -147,6 +150,8 @@ a {
   font-size: clamp(2.65rem, 7vw, 5.5rem);
   line-height: 1.03;
   letter-spacing: -0.05em;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .hero-summary {
@@ -225,6 +230,10 @@ a {
   margin: 0.45rem 0 0;
 }
 
+.proof-card dt {
+  font-weight: 750;
+}
+
 .proof-card:first-child {
   border-top-color: var(--orange);
 }
@@ -247,6 +256,11 @@ a {
   padding-block: clamp(3.5rem, 8vw, 7rem);
 }
 
+main > section[id],
+footer[id] {
+  scroll-margin-top: 5.5rem;
+}
+
 .section-shell h2,
 .contact-inner h2 {
   margin: 0.35rem 0 1.5rem;
@@ -257,6 +271,45 @@ a {
 
 .section-shell h3 {
   line-height: 1.25;
+}
+
+.section-shell h2,
+.section-shell h3,
+.contact-inner h2 {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.about-groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.about-card {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-top: 0.24rem solid var(--teal);
+  background: rgb(255 255 255 / 48%);
+  padding: 1.25rem;
+}
+
+.about-card:first-child {
+  border-top-color: var(--orange);
+}
+
+.about-card h3 {
+  margin-top: 0;
+}
+
+.about-card ul {
+  margin-bottom: 0;
+  padding-left: 1.2rem;
+}
+
+.about-card li + li {
+  margin-top: 0.45rem;
 }
 
 .featured-project {
@@ -304,6 +357,12 @@ a {
   box-shadow: var(--shadow);
 }
 
+.project-visual img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
 .project-gallery {
   display: grid;
   gap: 1rem;
@@ -316,7 +375,7 @@ a {
 
 .evidence-grid {
   display: grid;
-  grid-template-columns: 0.85fr 1.15fr;
+  grid-template-columns: minmax(0, 1.35fr) minmax(15rem, 0.65fr);
   gap: clamp(2rem, 5vw, 4rem);
 }
 
@@ -402,10 +461,16 @@ a {
   padding-left: 1.25rem;
 }
 
-.case-takeaway {
+.case-result {
   border-left: 0.18rem solid var(--orange);
   padding-left: 0.8rem;
   color: var(--muted);
+}
+
+.case-result strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--ink);
 }
 
 .career-path > li {
@@ -522,6 +587,9 @@ a {
   }
 
   .mobile-menu summary {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
     cursor: pointer;
     font-weight: 750;
   }
@@ -531,6 +599,7 @@ a {
     right: 0.75rem;
     top: 3.8rem;
     display: grid;
+    width: min(15rem, calc(100vw - 1.5rem));
     min-width: 10rem;
     background: var(--white);
     border: 1px solid var(--line);
@@ -542,6 +611,11 @@ a {
     text-decoration: none;
   }
 
+  .mobile-menu nav a:hover,
+  .mobile-menu nav a:focus-visible {
+    background: rgb(57 123 116 / 10%);
+  }
+
   .hero-inner,
   .featured-project .section-shell,
   .evidence-grid {
@@ -550,6 +624,7 @@ a {
 
   .supporting-grid,
   .skills-grid,
+  .about-groups,
   .case-grid,
   .skills-matrix,
   .career-path,
@@ -569,6 +644,16 @@ a {
 
   .hero h1 {
     max-width: 12ch;
+    font-size: clamp(2.5rem, 13vw, 3.5rem);
+  }
+
+  .section-shell h2,
+  .contact-inner h2 {
+    font-size: clamp(1.85rem, 9vw, 2.65rem);
+  }
+
+  .project-visual {
+    padding: 0.5rem;
   }
 }
 
@@ -576,6 +661,11 @@ a {
   .brand {
     max-width: 13rem;
     font-size: 0.82rem;
+  }
+
+  .eyebrow,
+  .section-kicker {
+    letter-spacing: 0.06em;
   }
 
   .hero-actions .button,

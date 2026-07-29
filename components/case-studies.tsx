@@ -3,7 +3,7 @@ import { portfolio } from "@/content/portfolio";
 export function CaseStudies() {
   return (
     <section id="cases" className="section-shell" aria-labelledby="cases-title">
-      <p className="section-kicker">03 / 脱敏问题分析</p>
+      <p className="section-kicker">03 / 问题定位</p>
       <h2 id="cases-title">我如何判断测试问题</h2>
       <div className="case-grid">
         {portfolio.caseStudies.map((study) => (
@@ -13,7 +13,10 @@ export function CaseStudies() {
             <ol>
               {study.approach.map((step) => <li key={step}>{step}</li>)}
             </ol>
-            <p className="case-takeaway">{study.takeaway}</p>
+            <p className="case-result">
+              <strong>处理结果：</strong>
+              {study.result}
+            </p>
           </article>
         ))}
       </div>
